@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service | SECUNO</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><style>text{fill:%2300FF66;font-family:monospace;font-weight:900;}@media(prefers-color-scheme:light){text{fill:%23059669;}}</style><text x='50' y='52' font-size='90' text-anchor='middle' dominant-baseline='central'>&gt;</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Gamified Cyber Dark Theme */
+            --bg-main: #0B0F19; 
+            --bg-card: #111827;
+            --bg-card-hover: #1F2937;
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
+            --accent: #00FF66; 
+            --accent-glow: rgba(0, 255, 102, 0.15);
+            --border-color: #1F2937;
+            --badge-bg: rgba(255, 255, 255, 0.05);
+            --custommade: #ffffff;
+        }
+
+        [data-theme="light"] {
+            /* Light Theme */
+            --bg-main: #F9FAFB;
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #F3F4F6;
+            --text-main: #111827;
+            --text-muted: #4B5563;
+            --accent: #059669; 
+            --accent-glow: rgba(5, 150, 105, 0.15);
+            --border-color: #E5E7EB;
+            --badge-bg: rgba(0, 0, 0, 0.05);
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-color) var(--bg-main);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+            border-left: 1px solid var(--border-color);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 24px 24px;
+            overflow-x: hidden;
+        }
+
+        .mono { font-family: 'Fira Code', monospace; }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            padding: 1rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(var(--bg-main), 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+        }
+
+        .nav-left { display: flex; align-items: center; gap: 2.5rem; }
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--text-main); }
+        .logo::before { content: '>'; color: var(--accent); font-family: 'Fira Code', monospace; }
+        
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-link { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: color 0.2s; }
+        .nav-link:hover { color: var(--text-main); }
+        
+        .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+
+        /* Theme Toggle */
+        .theme-btn {
+            background: transparent; border: 1px solid var(--border-color); color: var(--text-muted);
+            padding: 0.5rem; border-radius: 4px; cursor: pointer; display: flex; transition: all 0.2s ease;
+        }
+        .theme-btn:hover { background: var(--bg-card); color: var(--text-main); border-color: var(--accent); }
+        .theme-btn svg { width: 18px; height: 18px; fill: currentColor; }
+        .sun-icon { display: block; } .moon-icon { display: none; }
+        [data-theme="light"] .sun-icon { display: none; } [data-theme="light"] .moon-icon { display: block; }
+
+        /* --- Legal Content Layout --- */
+        .legal-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 9rem 5% 6rem;
+        }
+
+        .legal-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .legal-header h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        .legal-meta {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .legal-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .legal-section h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .legal-section h2::before {
+            content: '#';
+            color: var(--accent);
+            font-family: 'Fira Code', monospace;
+            font-size: 1.2rem;
+        }
+
+        .legal-section p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .legal-list {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .legal-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .legal-list strong {
+            color: var(--text-main);
+        }
+
+        .highlight-box {
+            background: var(--bg-card);
+            border-left: 3px solid #EF4444; /* Changed to Red for Terms Warning */
+            padding: 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        /* --- Advanced Footer --- */
+        .advanced-footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 5% 2rem;
+            font-family: 'Inter', sans-serif;
+            margin-top: 4rem;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            max-width: 300px;
+        }
+
+        .footer-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-nav h4 {
+            color: var(--text-main);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .footer-nav a:hover {
+            color: var(--accent);
+            transform: translateX(3px);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 1000px) {
+            .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-left">
+            <a href="../index.html" class="logo">SECUNO</a>
+           <div class="nav-links">
+                <a href="../courses/index.html" class="nav-link">Learn</a>
+                <a href="../joinus/index.html" class="nav-link">Join Us</a>
+                <a href="../whysecuno/index.html" class="nav-link">Why Secuno</a>
+             </div>
+        </div>
+        <div class="nav-right">
+            <button id="themeToggle" class="theme-btn" aria-label="Toggle Theme">
+                <svg class="sun-icon" viewBox="0 0 24 24"><path d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z"></path><path d="M12 3V5M12 19V21M3 12H5M19 12H21M5.63604 5.63604L7.05025 7.05025M16.9497 16.9497L18.364 18.364M5.63604 18.364L7.05025 16.9497M16.9497 7.05025L18.364 5.63604" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                <svg class="moon-icon" viewBox="0 0 24 24"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" fill="currentColor"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="legal-wrapper">
+        <div class="legal-header">
+            <h1>Terms of Service & <br> Liability Disclaimers</h1>
+            <div class="legal-meta mono">LAST UPDATED: JUNE 04, 2026</div>
+        </div>
+
+        <section class="legal-section">
+            <h2>1. Absolute Acceptance of Terms, Pre-Requisite Conditions, & Binding Nature</h2>
+            <p>This document constitutes a binding, enforceable legal contract between you (the "User", "Student", "Licensee", or "Subscriber") and the parent entity, <strong>Bryven Group of Companies</strong>, along with its subsidiaries, corporate affiliates, operational brands, and platform architectures (collectively, the "Company"). By executing an account registration, validating a user profile, initializing cybersecurity virtual lab nodes, purchasing educational modules, downloading code repositories, utilizing interactive chat interfaces, or interacting in any capacity with the digital ecosystem provided on SECUNO® (collectively referred to as the "Service"), you express your explicit, unconditional, and irrevocable agreement to be bound by these comprehensive Terms of Service.</p>
+            <p>Your access to the Service is granted conditioned strictly upon your compliance with and acceptance of these Terms. If you do not agree to every single term, condition, boundary, operational limitation, and liability restriction outlined herein, you do not possess a legal license to access the platform. You are hereby commanded to completely stop using, browsing, deploying, or utilizing our live networks, sandboxes, systems, or text documentation. Any unauthorized usage of the platform automatically voids any consumer protections, terminates your training allocation, and marks your infrastructure interaction as an illegal breach of computer network systems.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>2. Educational Nature, Cognitive Dependency, & Ultimate Outcome Disclaimer</h2>
+            <p><strong>NO WARRANTY OF RESULTS:</strong> The educational platform provided by SECUNO® is explicitly an environmental framework intended for self-driven learning, educational experimentation, and conceptual research. The Company makes absolutely no guarantees, promises, predictions, representations, or warranties regarding specific personal, professional, academic, or financial outcomes. You acknowledge and agree that:</p>
+            <ul class="legal-list">
+                <li>Skill acquisition, technical mastery, and structural retention are fundamentally dependent on your personal cognitive capabilities, pre-existing technical knowledge, time investment, diligence, individual work ethic, and capacity to correctly absorb complex technical material.</li>
+                <li>The Company does not promise, represent, or guarantee that your enrollment will result in passing third-party professional certifications (including but not limited to OSCP, OSWE, CEH, CISSP, Security+, Pentest+, or related industry credentials). Enrollment does not include vouchers, registration, or preparation guarantees for external examinations.</li>
+                <li>The Company offers zero guarantees regarding employment, corporate recruitment, career advancement, promotion, income generation, or independent client acquisition. Any case studies, student testimonials, or performance examples highlighted on the platform or in external marketing represent non-standard, exceptional results achieved by specific individuals and do not serve as a promise or baseline of what you will personally achieve.</li>
+            </ul>
+        </section>
+
+        <section class="legal-section">
+            <h2>3. Explicit Assumption of Technical Risk & Localized Infrastructure Disclaimers</h2>
+            <p><strong>INHERENT RISK ACKNOWLEDGMENT:</strong> You explicitly recognize and agree that advanced technical computing, software development, systems administration, reverse engineering, and offensive cybersecurity training (penetration testing, exploit development, vulnerability research) involve inherent, severe, and unpredictable operational risks. These risks include, but are not limited to, local system crashes, host machine instability, kernel panics, data corruption, network congestion, data leaks, browser freeze-outs, and third-party automated alert triggering. By using this service, you voluntarily, knowingly, and fully assume all risks associated with learning, practicing, and deploying these techniques, both inside and outside our sandboxed labs.</p>
+            <p><strong>LOCAL ENVIRONMENT INTERFERENCE:</strong> The Company shall not be held liable for any damages, errors, or anomalies caused to your personal hardware, local operating systems, network routers, or internet service connections as a result of downloading exercises, running Docker containers, utilizing terminal emulators, or interacting with browser-based virtualization layers. It is your sole responsibility to isolate your learning environments and maintain robust, independent system backups.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>4. Corporate Ownership, Intellectual Property Rights, & Acquisition History</h2>
+            <p>The <strong>SECUNO®</strong> platform, including its proprietary software architecture, dynamic lab frameworks, flag submission backend logic, sandboxed virtual machines, interface designs, layout structures, curriculum, video content, textual guides, and distinct brand markings, was originally conceptualized, engineered, and established in <strong>2024</strong>.</p>
+            <p>In <strong>2026</strong>, the entire operational platform, source code repositories, underlying infrastructure assets, network topologies, database schemas, and global international trade brand assets were permanently and fully acquired by, and are now the absolute exclusive property of, the <strong>Bryven Group of Companies</strong>.</p>
+            <p>All virtual assets, exploit code configurations, custom target machines, network configurations, dynamic simulation environments, videos, articles, and training assets displayed on the platform remain protected proprietary designs owned by the Company. Your paid enrollment, corporate seat allocation, or student access allocation grants you only a strictly limited, personal, non-transferable, non-sublicensable, revocable training license. This license is subject to instantaneous termination, without warning or financial remediation, if any platform regulations are breached.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>5. Acceptable Use, Threat Containment, & Rigid Outbound Lab Boundaries</h2>
+            <p>SECUNO® provides structured access to functional exploit components, security testing payloads, reverse engineering binaries, and highly vulnerable virtual operating systems. You acknowledge and agree that your exploitation activities must remain strictly confined within our target configurations:</p>
+            <ul class="legal-list">
+                <li><strong>Strict Containment:</strong> You shall not pivot, tunnel, route, or bridge out of our browser-based sandboxes or hosted network instances. You are strictly forbidden from using our hosted infrastructure, proxy nodes, or virtual machines to target, scan, or probe external real-world systems, networks, public IPs, or third-party web endpoints.</li>
+                <li><strong>No Automated Platform Stressing:</strong> Automated brute forcing, Distributed Denial of Service (DDoS) attempts, mass directory fuzzing, or infrastructure-level vulnerability scans targeted directly against the production dashboard, hosting clusters, CDN layers, or user databases of SECUNO® itself are strictly forbidden.</li>
+                <li><strong>Strict Legal Authorization Requirements:</strong> The penetration methodologies, vulnerability patterns, structural exploits, and shell mechanics explored within these training suites must only be applied to hardware, software, and network assets where you possess explicit, documented, and active legal authorization from the rightful owner. Unauthorized deployment of skills learned on this platform constitutes a severe criminal offense under computer misuse statutes worldwide.</li>
+            </ul>
+            
+            <div class="highlight-box">
+                <p class="mono" style="color: #EF4444; font-weight: 600; margin-bottom: 0.3rem;"> CRIMINAL EGRESS MISUSE & PLATFORM BAN PROTOCOL</p>
+                <p>Any account or session detected mapping, attempting to map, or routing outbound raw network traffic, malicious shell connections, or probing packets from an infrastructure container to unauthorized internet IPs will be instantly and permanently terminated without warning or refund. All real-world telemetry metrics, source IPs, connection logs, and user identity fragments will be compiled and forwarded directly to international law enforcement agencies and the parent compliance boards of the Bryven Group of Companies for aggressive legal prosecution.</p>
+            </div>
+        </section>
+
+        <section class="legal-section">
+            <h2>6. Account Security, Continuous Monitoring, & Enterprise Auditing</h2>
+            <p>You are solely accountable for shielding, managing, and maintaining the absolute confidentiality of your access credentials, multi-factor tokens, password phrases, and API session keys. Sharing premium access seats, corporate tokens, or sandbox training environments with unauthorized external parties is an actionable breach of contract that voids your license.</p>
+            <p>If your seat parameters or software licenses are provided through an educational institution, university grant, or corporate tier agreement, you explicitly acknowledge that your root team administrators retain full capability to audit, track, review, and export input command transcripts, terminal histories, flag speeds, platform uptimes, and overall laboratory execution metrics for performance or compliance evaluation.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>7. Platform Availability, Scheduled Maintenance, & Data Deletion</h2>
+            <p>The Company reserves the right to modify, suspend, interrupt, or terminate the operation of or access to the Service, or any portion of the Service, for any reason, at any time, without notice. This includes periods dedicated to scheduled maintenance, critical infrastructure updates, backend migrations, or emergency threat remediation.</p>
+            <p><strong>DATA RESET AND RETENTION:</strong> The Company does not guarantee the permanent storage of your custom sandbox configurations, script files, terminal modifications, or flag progression metrics. System configurations may be reset periodically to ensure optimal platform speed and cluster health. The Company is not responsible for the deletion, loss, corruption, or failure to store any user-generated content or diagnostic data logs.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>8. Third-Party Links, Materials, & External Resources</h2>
+            <p>The Service may contain links to third-party web endpoints, open-source repositories, reference documentation, or external security tools that are not owned or controlled by the Company. The Company has no control over, and assumes no responsibility for, the content, privacy policies, code integrity, or practices of any third-party websites or resources.</p>
+            <p>You acknowledge and agree that the Company shall not be responsible or liable, directly or indirectly, for any damage or loss caused or alleged to be caused by or in connection with the use of or reliance on any such content, goods, or services available on or through any such external web channels.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>9. Absolute Disclaimer of Warranties</h2>
+            <p>THE TRAINING MATERIALS, INSTRUCTIONAL VIDEOS, EXPLANATORY TEXTS, VULNERABLE VIRTUAL ENVIRONMENTS, EXPLOITATION SCRIPTS, COMPREHENSIVE COURSES, AND ALL RELATED SERVICES ARE PROVIDED ENTIRELY ON AN "AS IS" AND "AS AVAILABLE" STRUCTURAL BASIS, WITHOUT WARRANTIES, GUARANTEES, OR COVENANTS OF ANY KIND, EITHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE.</p>
+            <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE COMPANY DISCLAIMS ALL WARRANTIES, INCLUDING BUT NOT LIMITED TO: IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, ACCURACY, COMPLETENESS, SYSTEM INTEGRITY, UNINTERRUPTED OPERATION, SECURITY, RELIABILITY, OR FREEDOM FROM VIRUSES, MALWARE, OR OTHER HARMFUL COMPONENTS. THE COMPANY DOES NOT WARRANT THAT THE MATERIAL PROVIDED IS EXHAUSTIVE, COMPLETELY UP-TO-DATE, INERRANT, OR ENTIRELY FREE OF TYPOGRAPHICAL, TECHNICAL, OR SYSTEMIC ERRORS.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>10. Total Limitation of Liability & Financial Liability Cap</h2>
+            <p>UNDER NO CIRCUMSTANCES AND UNDER NO LEGAL THEORY (WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY, STATUTORY BREACH, OR OTHERWISE) SHALL SECUNO®, THE BRYVEN GROUP OF COMPANIES, ITS AFFILIATES, OFFICERS, DIRECTORS, EMPLOYEES, AGENTS, OR SUPPLIERS BE LIABLE TO YOU OR TO ANY THIRD PARTY FOR ANY INDIRECT, INCIDENTAL, CONSEQUENTIAL, SPECIAL, PUNITIVE, OR EXEMPLARY DAMAGES WHATSOEVER.</p>
+            <p>THIS COMPREHENSIVE LIMITATION COVERS, WITHOUT LIMITATION: DAMAGES FOR LOSS OF PROFITS, LOSS OF GOODWILL, LOSS OF DATA, SYSTEM DOWNTIME, WORK STOPPAGE, COMPUTER FAILURE, DEVICE DAMAGE, LEGAL FEES, CRIMINAL INVESTIGATIONS, INTELLECTUAL PROPERTY CLAIMS, REPUTATIONAL DAMAGE, CIVIL LITIGATION, OR PERSONAL LIABILITY EXPENSES ARISING OUT OF OR IN CONNECTION WITH THE MISUSE, APPLICATION, OR INABILITY TO USE THE SKILLS, EXPLOITS, METRICS, CODE SNIPPETS, TARGET ARCHITECTURES, OR SKILLS DEVELOPED INSIDE OUR SUITES.</p>
+            <p><strong>THE FINANCIAL LIABILITY CAP:</strong> IN THE EVENT THAT THE COMPANY IS FOUND LIABLE BY A VALID, BINDING LEGAL AUTHORITY DESPITE THE ABOVE SEVERE LIABILITY DISCLAIMERS, YOU EXPLICITLY AGREE THAT THE MAXIMAL AGGREGATE LIABILITY OF THE COMPANY FOR ANY AND ALL CLAIMS ARISING OUT OF THIS AGREEMENT SHALL BE STRICTLY CAPPED AT AND LIMITED TO EITHER: (A) ONE HUNDRED UNITED STATES DOLLARS ($100.00 USD), OR (B) THE TOTAL AMOUNT OF FEES ACTUALLY PAID BY YOU TO THE COMPANY FOR THE SPECIFIC SERVICE SEGMENT GIVING RISE TO LIABILITY DURING THE TWELVE (12) MONTH PERIOD IMMEDIATELY PRECEDING THE INCIDENT. YOU AGREE THAT THIS ALLOCATION OF RISK IS AN ESSENTIAL ELEMENT OF THE PRICING MODEL OF THE SERVICE.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>11. Total Indemnification Protocol</h2>
+            <p>You agree to defend, fully indemnify, and hold harmless SECUNO®, the Bryven Group of Companies, its corporate officers, operational directors, employees, contractors, sister entities, and legal agents from and against any and all claims, damages, liabilities, losses, deficiencies, judgments, settlements, interest, awards, penalties, fines, costs, or expenses of whatever kind (including, without limitation, reasonable attorney's fees and the operational costs of legal defense) resulting from or arising out of:</p>
+            <ul class="legal-list">
+                <li>Your direct deployment, consumption, use, and access of the Service, labs, or documentation.</li>
+                <li>Your direct or indirect breach, non-fulfillment, or violation of any clause, warranty, representation, or covenant within these Terms of Service.</li>
+                <li>Any unlawful cyber activities, network mapping, data extraction, digital intrusion, system damage, or criminal allegations conducted by you across external third-party networks using tools, concepts, frameworks, or knowledge acquired directly from this educational platform.</li>
+            </ul>
+        </section>
+
+        <section class="legal-section">
+            <h2>12. Mandatory Mandatory Pre-Arbitration Negotiation & Cooling-Off Period</h2>
+            <p>Before initiating any formal legal dispute, claim, controversy, or arbitration proceeding, you and the Company agree to engage in a good-faith, structured informal dispute negotiation process. You must first send a written "Notice of Dispute" detailing the exact nature of your claim, the factual basis for the allegation, and the specific relief requested directly to the legal department of the Bryven Group of Companies.</p>
+            <p>Following receipt of this notice, a mandatory sixty (60) day negotiation cooling-off period shall commence. During this timeframe, authorized representatives from both parties shall attempt to resolve the issue amicably. You may not initiate any formal arbitration or third-party mediation until this 60-day cooling-off window has completely expired without resolution.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>13. Mandatory Binding Individual Arbitration & Class Action Waiver</h2>
+            <p><strong>PLEASE READ THIS SECTION WITH ABSOLUTE ATTENTION. IT RADICALLY ALTERS YOUR LEGAL RIGHTS, REQUIRING YOU TO WAIVE YOUR RIGHT TO FILE A LAWSUIT IN A PUBLIC COURT OF LAW.</strong></p>
+            <p><strong>MANDATORY ARBITRATION:</strong> You and the Company agree that any dispute, claim, controversy, or legal disagreement arising out of or relating in any manner to these Terms of Service, the breach thereof, your student enrollment, platform infrastructure utilization, or your relationship with the platform shall be settled exclusively through private, binding, individual arbitration, rather than in a traditional civic, national, or public court layout.</p>
+            <p>The arbitration shall be conducted confidentially by a single neutral arbitrator, mutually chosen or appointed via recognized international arbitration frameworks. The arbitrator's ruling shall be final, definitive, binding, and may be entered as an enforceable judgment in any court of competent jurisdiction. You explicitly waive your right to a trial by jury or a trial before a public judge.</p>
+            <p><strong>CLASS ACTION WAIVER:</strong> YOU EXPLICITLY AGREE THAT ALL DISPUTE RESOLUTION PROCEEDINGS WILL BE CONDUCTED SOLELY ON AN INDIVIDUAL, PERSONAL BASIS, AND NOT IN A CLASS, CONSOLIDATED, REPRESENTATIVE, OR COLLECTIVE ACTION COALITION. YOU KNOWINGLY AND IRREVOCABLY WAIVE YOUR RIGHT TO PARTICIPATE AS A PLAINTIFF, CLASS REPRESENTATIVE, OR CLASS MEMBER IN ANY PURPORTED CLASS ACTION, MASS ARBITRATION, OR JOINT LITIGATION DIRECTED AGAINST SECUNO® OR THE BRYVEN GROUP OF COMPANIES.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>14. Strict One-Year Statute of Limitations</h2>
+            <p>YOU AGREE THAT ANY CAUSE OF ACTION, LEGAL CLAIM, DISPUTE, OR PROCEEDING ARISING OUT OF OR RELATED TO THE SERVICE, THE LAB PLATFORM, OR THESE TERMS MUST BE COMMENCED AND OFFICIALLY FILED IN ARBITRATION WITHIN EXACTLY ONE (1) YEAR AFTER THE CAUSE OF ACTION ACCRUES. OTHERWISE, SUCH CAUSE OF ACTION IS PERMANENTLY, IRREVOCABLY, AND COMPLETELY BARRED, REQUIRING AN IMMEDIATE AND ABSOLUTE DISMISSAL OF THE CLAIMS.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>15. No Third-Party Beneficiaries</h2>
+            <p>This contract is executed strictly and solely between you (the registered User) and the Company. No provision within these terms is intended to confer, nor shall any provision confer, any enforceable legal rights, remedies, or claims upon any third-party individuals, including but not limited to parents, legal guardians, corporate employers, educational sponsors, spouses, or business associates.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>16. Unilateral Right to Legal Modifications</h2>
+            <p>The Company maintains the absolute, unilateral, and unrestricted right to reshape, update, add to, or completely redact elements of these legal criteria at any given time without specific prior personal notifications. Modified updates will take effect instantly upon being updated inside this dynamic file framework. Your continued access, deployment, and usage of the training infrastructure following an adjustment modification constitutes active, binding acceptance of the modernized constraints.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>17. Severability, Integration, & Entirety of Agreement</h2>
+            <p><strong>SEVERABILITY:</strong> If any specific section, clause, sentence, or sub-provision of these Terms of Service is determined by an arbitrator or a court of competent jurisdiction to be invalid, illegal, unconstitutional, or otherwise unenforceable, such determination shall not affect the remaining portions of this document. The invalid portion shall be severed, and the rest of the Terms of Service shall remain completely intact, operational, binding, and enforceable to the highest degree permitted by law.</p>
+            <p><strong>ENTIRE AGREEMENT:</strong> These Terms of Service constitute the final, complete, and exclusive legal agreement between you and the Company regarding the platform, superseding all prior oral agreements, marketing pitches, email discussions, promotional claims, or text representations made by any support representative or agent.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>18. Governing Law & Jurisdictional Supremacy</h2>
+            <p>These terms, conditions, disclaimers, and waivers are governed by, interpreted, and construed strictly in accordance with international corporate provisions, commercial laws, and legal structures dictating the operational existence of the parent entity, the <strong>Bryven Group of Companies</strong>, without giving effect to any principles of conflicts of law or choice of law that would require the application of the laws of any alternative state or country.</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="advanced-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo">SECUNO</div>
+                <p>Advanced cyber warfare training, live-fire simulations, and OSINT operations.</p>
+            </div>
+<div></div>
+            <div class="footer-nav">
+                <h4 class="mono">Platform</h4>
+                <a href="../signin/index.html">Dashboard</a>
+                <a href="../signin/index.html">Training Rooms</a>
+                <a href="../signin/index.html">Leaderboard</a>
+                <a href="../signin/index.html">Pro Access</a>
+            </div>
+
+            <div class="footer-nav">
+                <h4 class="mono">Legal</h4>
+                <a href="../terms/index.html" style="color: var(--accent);">Terms of Service</a>
+                <a href="../privacypolicy/index.html">Privacy Policy</a>
+                <a href="../cookie/index.html" >Cookie Policy</a>
+                <a href="../contact/index.html">Contact Us</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-initiative">
+                <p>SECUNO® is a registered trademark under the <strong>Bryven Group of Companies</strong> (Acquired 2026).</p>
+            </div>
+            <div class="mono">© 2024–2026 SECUNO®. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Dark/Light Theme Switching Logic (Synced with LocalStorage) ---
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const rootElement = document.documentElement;
+        
+        if (localStorage.getItem('secuno-cyber-theme') === 'light') {
+            rootElement.setAttribute('data-theme', 'light');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (rootElement.getAttribute('data-theme') === 'light') {
+                rootElement.removeAttribute('data-theme');
+                localStorage.setItem('secuno-cyber-theme', 'dark');
+            } else {
+                rootElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('secuno-cyber-theme', 'light');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | SECUNO</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><style>text{fill:%2300FF66;font-family:monospace;font-weight:900;}@media(prefers-color-scheme:light){text{fill:%23059669;}}</style><text x='50' y='52' font-size='90' text-anchor='middle' dominant-baseline='central'>&gt;</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Gamified Cyber Dark Theme */
+            --bg-main: #0B0F19; 
+            --bg-card: #111827;
+            --bg-card-hover: #1F2937;
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
+            --accent: #00FF66; 
+            --accent-glow: rgba(0, 255, 102, 0.15);
+            --border-color: #1F2937;
+            --badge-bg: rgba(255, 255, 255, 0.05);
+            --custommade: #ffffff;
+        }
+
+        [data-theme="light"] {
+            /* Light Theme */
+            --bg-main: #F9FAFB;
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #F3F4F6;
+            --text-main: #111827;
+            --text-muted: #4B5563;
+            --accent: #059669; 
+            --accent-glow: rgba(5, 150, 105, 0.15);
+            --border-color: #E5E7EB;
+            --badge-bg: rgba(0, 0, 0, 0.05);
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-color) var(--bg-main);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+            border-left: 1px solid var(--border-color);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 24px 24px;
+            overflow-x: hidden;
+        }
+
+        .mono { font-family: 'Fira Code', monospace; }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            padding: 1rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(var(--bg-main), 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+        }
+
+        .nav-left { display: flex; align-items: center; gap: 2.5rem; }
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--text-main); }
+        .logo::before { content: '>'; color: var(--accent); font-family: 'Fira Code', monospace; }
+        
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-link { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: color 0.2s; }
+        .nav-link:hover { color: var(--text-main); }
+        
+        .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+
+        /* Theme Toggle */
+        .theme-btn {
+            background: transparent; border: 1px solid var(--border-color); color: var(--text-muted);
+            padding: 0.5rem; border-radius: 4px; cursor: pointer; display: flex; transition: all 0.2s ease;
+        }
+        .theme-btn:hover { background: var(--bg-card); color: var(--text-main); border-color: var(--accent); }
+        .theme-btn svg { width: 18px; height: 18px; fill: currentColor; }
+        .sun-icon { display: block; } .moon-icon { display: none; }
+        [data-theme="light"] .sun-icon { display: none; } [data-theme="light"] .moon-icon { display: block; }
+
+        /* --- Legal Content Layout --- */
+        .legal-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 9rem 5% 6rem;
+        }
+
+        .legal-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .legal-header h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        .legal-meta {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .legal-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .legal-section h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .legal-section h2::before {
+            content: '#';
+            color: var(--accent);
+            font-family: 'Fira Code', monospace;
+            font-size: 1.2rem;
+        }
+
+        .legal-section p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .legal-list {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .legal-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .legal-list strong {
+            color: var(--text-main);
+        }
+
+        .highlight-box {
+            background: var(--bg-card);
+            border-left: 3px solid var(--accent);
+            padding: 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        /* --- Advanced Footer --- */
+        .advanced-footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 5% 2rem;
+            font-family: 'Inter', sans-serif;
+            margin-top: 4rem;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            max-width: 300px;
+        }
+
+        .footer-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-nav h4 {
+            color: var(--text-main);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .footer-nav a:hover {
+            color: var(--accent);
+            transform: translateX(3px);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 1000px) {
+            .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-left">
+            <a href="../index.html" class="logo">SECUNO</a>
+            <div class="nav-links">
+                <a href="../courses/index.html" class="nav-link">Learn</a>
+                <a href="../joinus/index.html" class="nav-link">Join Us</a>
+                <a href="../whysecuno/index.html" class="nav-link">Why Secuno</a>
+             </div>
+        </div>
+        <div class="nav-right">
+            <button id="themeToggle" class="theme-btn" aria-label="Toggle Theme">
+                <svg class="sun-icon" viewBox="0 0 24 24"><path d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z"></path><path d="M12 3V5M12 19V21M3 12H5M19 12H21M5.63604 5.63604L7.05025 7.05025M16.9497 16.9497L18.364 18.364M5.63604 18.364L7.05025 16.9497M16.9497 7.05025L18.364 5.63604" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                <svg class="moon-icon" viewBox="0 0 24 24"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" fill="currentColor"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="legal-wrapper">
+        <div class="legal-header">
+            <h1>Privacy Policy & <br>System Telemetry Disclosure Agreement</h1>
+            <div class="legal-meta mono">LAST UPDATED: JUNE 04, 2026</div>
+        </div>
+
+        <section class="legal-section">
+            <h2>1. Introduction, Data Philosophy, & Corporate Mandate</h2>
+            <p>Welcome to SECUNO®. This comprehensive Privacy Policy details the strict architectural methodologies regarding how your personal information, technical telemetry, device metadata, and simulation interactions are handled, collected, processed, archived, and secured when interfacing with our interactive cyber warfare training platforms, browser-based terminals, and cloud simulation instances. This policy applies strictly to SECUNO® and all corporate modules operating under the control of our parent entity, the <strong>Bryven Group of Companies</strong> (collectively, the "Company", "We", "Us", or "Our").</p>
+            <p>By establishing an active training matrix profile, interacting with our APIs, submitting financial transactions, or launching our sandboxed lab networks, you explicitly, knowingly, and irrevocably verify your total acceptance of the data collection terms, tracking metrics, and processing behaviors dictated within this legally binding agreement. If you do not consent to this level of logging and metric collection, you are hereby ordered to immediately deactivate your profile and cease all connection parameters to our platform clusters.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>2. Corporate Ownership, Structural Trademarks, & Asset Allocation</h2>
+            <p><strong>SECUNO®</strong> is a legally registered, protected international trademark. The interactive application architecture, dynamic cloud virtualization engine, flag validation schemas, and training interfaces were originally engineered and launched as an independent browser-based exploitation suite in <strong>2024</strong>.</p>
+            <p>In <strong>2026</strong>, the SECUNO® platform, its proprietary lab node virtualization architecture, global brand assets, marketing funnels, user databases, and operational modules were formally, permanently, and fully acquired by, and placed under the management and ownership of, the <strong>Bryven Group of Companies</strong>.</p>
+            <p>All historical user information, persistent tracking profiles, transactional ledgers, and telemetry archives compiled prior to or following the 2026 acquisition reside securely within the corporate database cluster of the parent company. Any structural redistribution, business merger, asset sale, or subsequent corporate restructuring automatically transfers ownership rights of all compiled user data stores to the succeeding corporate entity without requiring prior notice or explicit user authorization.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>3. Granular Classification of Collected Information</h2>
+            <p>To process your enrollment, maintain absolute cloud security, prevent real-world malicious infrastructure deployment, and accurately grade your browser-based exploitation metrics, the platform tracks, captures, and archives several heavy streams of data:</p>
+            
+            <h3>A. User Identity & Account Parameters</h3>
+            <p>During basic authentication provisioning, we collect and store: your explicit platform username, validated email routing anchors, securely hashed cryptographic authentication keys, profile graphics, account settings, selected technical difficulty preferences, and any specific identification records provided during billing cycles.</p>
+
+            <h3>B. Absolute Terminal Telemetry & Lab Interactions</h3>
+            <p><strong>CRITICAL NOTICE — ZERO LAB PRIVACY EXPECTATION:</strong> Because the Service involves active simulation of offensive cybersecurity exercises, the platform continuously monitors and records every single action taken inside our cloud-hosted nodes. This includes, without limitation: every character and bash command typed into terminal emulators, all compiled scripts, uploaded files, exploit payload text inputs, simulated local network configurations, target response outputs, terminal buffer states, and submitted proof-of-concept flags. This extensive logging is an absolute technical requirement for real-time educational grading and security containment monitoring.</p>
+
+            <h3>C. Automated Infrastructure Access Metrics & Device Fingerprinting</h3>
+            <p>Whenever your browser requests packets from our web cluster, our firewalls and analytics nodes automatically capture: your direct connecting WAN Internet Protocol (IP) addresses, local hardware MAC address signatures (where exposed), browser user-agent strings, localized operating system versions, monitor screen resolutions, internet service provider (ISP) tracking points, localized timestamps down to the millisecond, and unique hardware device fingerprints. This data is leveraged to prevent multi-accounting, session hijacking, automated scraping attacks, and systemic platform abuse.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>4. Advanced Cookie Architecture & Persistent Web Storage</h2>
+            <p>The SECUNO® platform employs an advanced network layer of session cookies, local storage objects, and persistent tracking tokens to ensure session persistence, stateful security virtualization, and accurate laboratory routing. We deploy:</p>
+            <ul class="legal-list">
+                <li><strong>Essential Security Cookies:</strong> Cryptographically signed session tokens required to authenticate your profile across distinct page requests and isolate your browser-accessible virtual environments from alternate concurrent users.</li>
+                <li><strong>Performance Monitoring Storage:</strong> Local browser storage blocks configured to cache terminal configurations, dark-mode styling states, UI dimensions, and dynamic command-history histories to lower server load and increase client-side speed.</li>
+            </ul>
+            <p>While you possess the technical option to block or clear cookies via your local browser parameters, doing so will immediately degrade platform operability, break target node connectivity, terminate active labs, and render the authentication panels completely unusable.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>5. Exhaustive System Utilization of Technical Data</h2>
+            <p>The processing, parsing, and execution of telemetry captured during cyber warfare simulations are strictly governed and allocated to the following internal operations:</p>
+            <ul class="legal-list">
+                <li><strong>Dynamic Infrastructure Orchestration:</strong> Instantly provisioning, assigning, managing, and recycling your containerized cloud target assets to keep them highly responsive during multi-vector exploits.</li>
+                <li><strong>Gamified Ranking Elements & Leaderboards:</strong> Calculating precision point metrics, awarding achievement badges, processing user level advancements, and rendering the platform-wide public competitive leaderboards.</li>
+                <li><strong>System Protection, Abuse Defense, & Kernel Control:</strong> Our underlying host security kernels aggressively inspect shell inputs and terminal behaviors in real-time to detect, block, and mitigate attempts to bypass our network wrappers or deploy unauthorized outgoing routing tunnels targeting external real-world systems.</li>
+            </ul>
+            <div class="highlight-box">
+                <p class="mono" style="color: #F59E0B; font-weight: 600; margin-bottom: 0.3rem;">BOUNDARY DEPLOYMENT METRIC PROTECTION</p>
+                <p>We do not capture, intercept, or inspect data originating directly from your physical device's native local local area network (LAN). All automated data logging, deep packet inspection, and monitoring mechanisms are entirely isolated to packets, inputs, strings, and scripts passed directly inside the SECUNO® cloud network layers and containerized workspace environments.</p>
+            </div>
+        </section>
+
+        <section class="legal-section">
+            <h2>6. Information Distribution, Third-Party Pipelines, & Law Enforcement Disclosures</h2>
+            <p>The Company maintains a rigid stance against selling, trading, or leasing your private contact details or identity logs to marketing networks or third-party data brokers. However, data distribution, cross-referencing, and transmission are legally authorized under the following strict scenarios:</p>
+            <ul class="legal-list">
+                <li><strong>Enterprise / Educational Portal Porting:</strong> If your access licenses, keys, or institutional parameters were provisioned by a corporate employer, government sponsor, or academic institute tier, your entire comprehensive performance log, input terminal transcript, command history, flag speeds, and overall lab completion metrics are continuously and automatically shared with that organization's root administrative console managers for auditing.</li>
+                <li><strong>Secure Financial Processing Pipelines:</strong> All billing, credit card processing, and monthly subscriptions are routed securely through fully PCI-DSS compliant third-party merchant networks. Your raw credit card strings and bank accounts never enter or map into our core persistent storage systems.</li>
+                <li><strong>Emergency Law Enforcement & National Security Provisions:</strong> In the event that a user is flagged attempting to bypass container boundaries, execute external cyber attacks, deploy unauthorized malware, or leverage our cloud networks for illicit activities, the Company reserves the absolute, unconditioned right to compile all connection histories, raw terminal command transcripts, true registration emails, and matching IP records. This complete tracking profile will be forwarded to international law enforcement agencies and federal compliance task forces without requiring a subpoena, prior notice, or user consent.</li>
+            </ul>
+        </section>
+
+        <section class="legal-section">
+            <h2>7. Persistent Data Retention, Purge Limits, & Archival Policies</h2>
+            <p>To preserve historical training verification records, competitive leaderboard integrity, and academic progression proofs, all recorded terminal history logs, flag timestamps, and profile metrics are bound indefinitely to your unique platform account matrix.</p>
+            <p><strong>ACCOUNT PURGING BOUNDARIES:</strong> If you choose to completely close your profile, you may request an automated wipe via your profile settings panel. While core identifying parameters (such as your email address anchor, hashed credentials, and custom profile attributes) will be hard-deleted from our active operational training cluster within seventy-two (72) hours, you explicitly acknowledge that certain anonymized technical metadata logs, diagnostic cluster performance traces, financial transactional ledgers, and terminal inputs stripped of direct identity markers will remain within our cold-storage backup archives indefinitely for accounting, security analysis, and system defense validation.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>8. International Data Transfers & Global Sovereignty Compliance</h2>
+            <p>The Company operates a highly distributed global cloud computing infrastructure. By utilizing the platform, you acknowledge and agree that your collected technical telemetry, contact details, and account profiles may be transferred across international borders, processed, and stored on servers located outside your home country, state, or jurisdiction.</p>
+            <p>Data protection laws vary across global zones. However, the security, processing mechanisms, and protection layers enforced across all SECUNO® clusters are universally normalized to maximize defense against unauthorized access, regardless of the physical geolocational placement of the data nodes.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>9. Unilateral Modifications & Dynamic Policy Alignments</h2>
+            <p>The Company retains the absolute, unrestricted, and unilateral right to adjust, modify, expand, or completely rewrite elements of this Privacy Policy at any time, for any operational reason, without providing advanced direct personal warnings. The current active version of this document will always override previous historical drafts.</p>
+            <p>The date of the latest structural revision will be prominently displayed at the top of this document. Your continued utilization of the platform, initialization of sandbox labs, or retention of an active account profile following the posting of an updated policy draft constitutes your immediate, total, and legally binding acceptance of all revised data handling criteria.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>10. Official Platform Data Contact & Privacy Desk Communications</h2>
+            <p>For explicit technical inquiries regarding your telemetry handling metrics, structural security infrastructure policies, or to execute a formal request regarding data portability adjustments, you may establish a communication packet with our centralized data privacy office:</p>
+            
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="advanced-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo">SECUNO</div>
+                <p>Advanced cyber warfare training, live-fire simulations, and OSINT operations.</p>
+            </div>
+<div></div>
+            <div class="footer-nav">
+                <h4 class="mono">Platform</h4>
+                <a href="../signin/index.html">Dashboard</a>
+                <a href="../signin/index.html">Training Rooms</a>
+                <a href="../signin/index.html">Leaderboard</a>
+                <a href="../signin/index.html">Pro Access</a>
+            </div>
+
+            <div class="footer-nav">
+                <h4 class="mono">Legal</h4>
+                <a href="../terms/index.html">Terms of Service</a>
+                <a href="../privacypolicy/index.html" style="color: var(--accent);">Privacy Policy</a>
+                <a href="../cookie/index.html" >Cookie Policy</a>
+                <a href="../contact/index.html">Contact Us</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-initiative">
+                <p>SECUNO® is a registered trademark under the <strong>Bryven Group of Companies</strong> (Acquired 2026).</p>
+            </div>
+            <div class="mono">© 2024–2026 SECUNO®. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Dark/Light Theme Switching Logic (Synced with LocalStorage) ---
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const rootElement = document.documentElement;
+        
+        if (localStorage.getItem('secuno-cyber-theme') === 'light') {
+            rootElement.setAttribute('data-theme', 'light');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (rootElement.getAttribute('data-theme') === 'light') {
+                rootElement.removeAttribute('data-theme');
+                localStorage.setItem('secuno-cyber-theme', 'dark');
+            } else {
+                rootElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('secuno-cyber-theme', 'light');
+            }
+        });
+    </script>
+</body>
+</html>

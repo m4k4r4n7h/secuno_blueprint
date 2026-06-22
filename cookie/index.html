@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Policy | SECUNO</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><style>text{fill:%2300FF66;font-family:monospace;font-weight:900;}@media(prefers-color-scheme:light){text{fill:%23059669;}}</style><text x='50' y='52' font-size='90' text-anchor='middle' dominant-baseline='central'>&gt;</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Gamified Cyber Dark Theme */
+            --bg-main: #0B0F19; 
+            --bg-card: #111827;
+            --bg-card-hover: #1F2937;
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
+            --accent: #00FF66; 
+            --accent-glow: rgba(0, 255, 102, 0.15);
+            --border-color: #1F2937;
+            --badge-bg: rgba(255, 255, 255, 0.05);
+            --custommade: #ffffff;
+        }
+
+        [data-theme="light"] {
+            /* Light Theme */
+            --bg-main: #F9FAFB;
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #F3F4F6;
+            --text-main: #111827;
+            --text-muted: #4B5563;
+            --accent: #059669; 
+            --accent-glow: rgba(5, 150, 105, 0.15);
+            --border-color: #E5E7EB;
+            --badge-bg: rgba(0, 0, 0, 0.05);
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-color) var(--bg-main);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+            border-left: 1px solid var(--border-color);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 24px 24px;
+            overflow-x: hidden;
+        }
+
+        .mono { font-family: 'Fira Code', monospace; }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            padding: 1rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(var(--bg-main), 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+        }
+
+        .nav-left { display: flex; align-items: center; gap: 2.5rem; }
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--text-main); }
+        .logo::before { content: '>'; color: var(--accent); font-family: 'Fira Code', monospace; }
+        
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-link { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: color 0.2s; }
+        .nav-link:hover { color: var(--text-main); }
+        
+        .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+
+        /* Theme Toggle */
+        .theme-btn {
+            background: transparent; border: 1px solid var(--border-color); color: var(--text-muted);
+            padding: 0.5rem; border-radius: 4px; cursor: pointer; display: flex; transition: all 0.2s ease;
+        }
+        .theme-btn:hover { background: var(--bg-card); color: var(--text-main); border-color: var(--accent); }
+        .theme-btn svg { width: 18px; height: 18px; fill: currentColor; }
+        .sun-icon { display: block; } .moon-icon { display: none; }
+        [data-theme="light"] .sun-icon { display: none; } [data-theme="light"] .moon-icon { display: block; }
+
+        /* --- Legal Content Layout --- */
+        .legal-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 9rem 5% 6rem;
+        }
+
+        .legal-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .legal-header h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        .legal-meta {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .legal-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .legal-section h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .legal-section h2::before {
+            content: '#';
+            color: var(--accent);
+            font-family: 'Fira Code', monospace;
+            font-size: 1.2rem;
+        }
+
+        .legal-section p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .legal-list {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .legal-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .legal-list strong {
+            color: var(--text-main);
+        }
+
+        /* Responsive Table Design */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-card);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-main);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        [data-theme="light"] th {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        td {
+            color: var(--text-muted);
+        }
+
+        .highlight-box {
+            background: var(--bg-card);
+            border-left: 3px solid var(--accent);
+            padding: 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        /* --- Advanced Footer --- */
+        .advanced-footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 5% 2rem;
+            font-family: 'Inter', sans-serif;
+            margin-top: 4rem;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            max-width: 300px;
+        }
+
+        .footer-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-nav h4 {
+            color: var(--text-main);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .footer-nav a:hover {
+            color: var(--accent);
+            transform: translateX(3px);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 1000px) {
+            .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-left">
+            <a href="../index.html" class="logo">SECUNO</a>
+            <div class="nav-links">
+                <a href="../courses/index.html" class="nav-link">Learn</a>
+                <a href="../joinus/index.html" class="nav-link">Join Us</a>
+                <a href="../whysecuno/index.html" class="nav-link">Why Secuno</a>
+             </div>
+        </div>
+        <div class="nav-right">
+            <button id="themeToggle" class="theme-btn" aria-label="Toggle Theme">
+                <svg class="sun-icon" viewBox="0 0 24 24"><path d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z"></path><path d="M12 3V5M12 19V21M3 12H5M19 12H21M5.63604 5.63604L7.05025 7.05025M16.9497 16.9497L18.364 18.364M5.63604 18.364L7.05025 16.9497M16.9497 7.05025L18.364 5.63604" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                <svg class="moon-icon" viewBox="0 0 24 24"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" fill="currentColor"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="legal-wrapper">
+        <div class="legal-header">
+            <h1>Cookie Policy & <br>Localized Session Governance Agreement</h1>
+            <div class="legal-meta mono">LAST UPDATED: JUNE 04, 2026</div>
+        </div>
+
+        <section class="legal-section">
+            <h2>1. Structural Premise, Definitions, & Interfacing Consent</h2>
+            <p>This comprehensive Cookie Policy & Localized Storage Disclosure is designed to operate seamlessly alongside our Terms of Service and Privacy Policy. It sets forth the strict technical, operational, and legal frameworks under which the parent entity, <strong>Bryven Group of Companies</strong>, and its specialized cybersecurity training subsidiary, <strong>SECUNO®</strong> (collectively referred to as the "Company", "We", "Us", or "Our"), utilize alphanumeric cookies, local storage nodes, SessionStorage variables, IndexedDB clusters, and unique browser cache markers (collectively termed "Web Storage Frameworks") on your local machine, computing device, or hardware agent.</p>
+            <p>By initializing an authenticated user session, deploying containerized virtual lab nodes, interacting with live terminal emulators, or navigating through any secondary dashboard layouts on the SECUNO® platform, you provide your explicit, informed, and unconditional consent for the execution and storage of these tracking elements. If you choose to restrict, revoke, or programmatically block these tracking mechanisms through your local system or browser settings, you explicitly acknowledge that you are modifying the platform's core code path and immediately waive all rights to platform stability guarantees, refund requests, or customer support metrics.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>2. Technical Classifications: Why SECUNO® Employs Web Storage</h2>
+            <p>Unlike standard web architectures focused on behavioral profiling, commercial product retargeting, programmatic data brokers, or monetization marketing, SECUNO® operates an advanced, low-latency cloud infrastructure. Our utilization of Web Storage Frameworks is dictated strictly by technical necessity, multi-tenant container isolation, security verification, and platform performance optimization. The core technical operations of our cookies are mapped directly within the structural matrix below:</p>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Storage / Cookie Token</th>
+                            <th>Granular Technical Function & Operational Necessity</th>
+                            <th>Persistence & Lifespan Matrix</th>
+                            <th>Jurisdictional Authority</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="mono">__secuno_session</td>
+                            <td>Maintains cryptographically signed user token configurations to authenticate the user across API microservices. Acts as the primary defensive barrier against Cross-Site Request Forgery (CSRF) exploits and session hijacking attempts.</td>
+                            <td>Strictly Session-Bound (Expires instantly upon manual logout or browser instance closure)</td>
+                            <td>First-Party (Proprietary)</td>
+                        </tr>
+                        <tr>
+                            <td class="mono">__lab_node_state</td>
+                            <td>Caches routing configurations, hypervisor IP addresses, and unique websocket endpoint ports connecting the browser user interface to live-fire backend Docker containers or virtual machines. Ensures connection persistence across random packet drops.</td>
+                            <td>Rolling 24-Hour Lifespan (Resets upon node teardown or container timeout)</td>
+                            <td>First-Party (Proprietary)</td>
+                        </tr>
+                        <tr>
+                            <td class="mono">secuno-cyber-theme</td>
+                            <td>Records visual client-side preferences including terminal font sizes, CLI themes, operational layout dimensions (such as split-screen workspace states), and private suite theme choices directly inside the browser's persistent localStorage array.</td>
+                            <td>Permanent / Indefinite (Requires manual browser cache deletion or profile reset)</td>
+                            <td>First-Party (Proprietary)</td>
+                        </tr>
+                        <tr>
+                            <td class="mono">__stripe_mid / __stripe_sid</td>
+                            <td>Deployed directly by our secure external financial transaction handler (Stripe) to process recurring monthly memberships, verify authentic credit card vectors, and evaluate browser signatures against automated fraud rings.</td>
+                            <td>Variable (Determined strictly by merchant compliance frameworks up to 2 years)</td>
+                            <td>Third-Party Secure (PCI-DSS Complicated)</td>
+                        </tr>
+                        <tr>
+                            <td class="mono">_secuno_telemetry_tracker</td>
+                            <td>Tracks terminal input velocity, flag completion timing gaps, and command processing loops to optimize edge-network container balancing and prevent script-driven cheating bots on public leaderboards.</td>
+                            <td>Persistent (30 Days rolling)</td>
+                            <td>First-Party (Proprietary)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="legal-section">
+            <h2>3. Categorization of Data Storage Architectures</h2>
+            <p>To ensure total compliance under international legal transparency provisions, we segment our persistent and transient monitoring nodes into two rigid layers of functionality:</p>
+            
+            <h3>A. Strictly Necessary & Core Operational Elements</h3>
+            <p>These files are automatically generated, dropped, and maintained on your host machine the millisecond you reach our login walls or spin up a virtual sandbox. They are required to keep your instance traffic separated from thousands of concurrent users. These elements do not store any plain-text personal identifying tags; they use randomized cryptographic hashes to handle underlying load-balancing, network tunneling, and server-side state synchronization.</p>
+
+            <h3>B. Functionality & State Preservation Variables</h3>
+            <p>These elements are deployed purely to increase local browser responsiveness, decrease dashboard load times, and preserve custom terminal configurations. They prevent the system from dropping your ongoing terminal command buffer history or forcing you to re-authenticate if you refresh your browser tab while running a complex exploitation script inside a lab target.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>4. Disabling Web Storage & Automatic Waiver of Platform Stability Guarantees</h2>
+            <p>You preserve the full, technical capability to modify, clear, delete, or completely block cookies, IndexedDB records, and local storage arrays through your browser's native administration consoles or specialized privacy tools. For instructions across standard software versions, consult your vendor's core technical manuals:</p>
+            <p class="mono" style="font-size: 0.85rem; color: var(--text-muted); margin-left: 1rem; line-height: 1.6;">
+                • Chromium-based Platforms (Google Chrome, Brave, Microsoft Edge): Settings &gt; Privacy and Security &gt; Site Settings &gt; Third-party cookies<br>
+                • Mozilla Firefox Frameworks: Settings &gt; Privacy &amp; Security &gt; Enhanced Tracking Protection &gt; Custom Controls<br>
+                • Apple Safari Architectures: Settings &gt; Privacy &gt; Advanced Tracking and Fingerprinting Protection
+            </p>
+            <p><strong>THE WAIVER OF STABILITY CLAUSE:</strong> By executing these blockages or clearing your local cookies while mid-course or actively connected to our hypervisors, you acknowledge that you are breaking the stateful connection pipeline. The Company shall not be held legally or financially liable if: your lab node connection drops instantly, your current terminal history vanishes, the system fails to record a submitted challenge flag, your competitive ranking resets, or your billing authorization fails. You perform cookie blockages entirely at your own technical risk.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>5. Absolute Elimination of Third-Party Advertising Trackers</h2>
+            <p>The Bryven Group of Companies enforces a rigid, uncompromising corporate stance against programmatic behavioral advertising, digital retargeting scripts, cross-site identity matching, and data broker networks. SECUNO® does not under any circumstances inject, permit, or lease space to Google Analytics tracking tags, Meta Pixels, adware scripts, or tracking cookies designed to monitor your web behavior outside our explicit application domain endpoints. Your data inside our platform is isolated strictly to your training performance.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>6. Unilateral Engineering Alterations & Tracking Policy Updates</h2>
+            <p>Our infrastructure engineering desk and hypervisor architects maintain the absolute, unilateral right to add, remove, rename, or completely change the underlying key parameters of our custom cookies, database tokens, or local storage objects at any given time. These adjustments are usually driven by backend upgrades to boost terminal speed, prevent advanced brute-force platform attacks, or accommodate newly integrated virtualization engines.</p>
+            <p>Any technical adjustments implemented will instantly reflect on this localized registry without requiring direct user notification or alerts. Your continued access to the platform following an architectural or legal update constitutes your immediate, total, and legally binding acceptance of all revised tracking mechanisms.</p>
+        </section>
+
+        <section class="legal-section">
+            <h2>7. Contact and Administrative Clarification</h2>
+            <p>For explicit questions regarding the cryptographic keys used in our session cookies, local storage isolation boundaries, or to request a full technical dump of the cookie parameters mapped to your active tracking matrix, please establish a communication packet with our data compliance group:</p>
+           
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="advanced-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo">SECUNO</div>
+                <p>Advanced cyber warfare training, live-fire simulations, and OSINT operations.</p>
+            </div>
+<div></div>
+            <div class="footer-nav">
+                <h4 class="mono">Platform</h4>
+                <a href="../signin/index.html">Dashboard</a>
+                <a href="../signin/index.html">Training Rooms</a>
+                <a href="../signin/index.html">Leaderboard</a>
+                <a href="../signin/index.html">Pro Access</a>
+            </div>
+
+            <div class="footer-nav">
+                <h4 class="mono">Legal</h4>
+                <a href="../terms/index.html">Terms of Service</a>
+                <a href="../privacypolicy/index.html">Privacy Policy</a>
+                <a href="../cookie/index.html" style="color: var(--accent);">Cookie Policy</a>
+                <a href="../contact/index.html">Contact Us</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-initiative">
+                <p>SECUNO® is a registered trademark under the <strong>Bryven Group of Companies</strong> (Acquired 2026).</p>
+            </div>
+            <div class="mono">© 2024–2026 SECUNO®. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Dark/Light Theme Switching Logic (Synced with LocalStorage) ---
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const rootElement = document.documentElement;
+        
+        if (localStorage.getItem('secuno-cyber-theme') === 'light') {
+            rootElement.setAttribute('data-theme', 'light');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (rootElement.getAttribute('data-theme') === 'light') {
+                rootElement.removeAttribute('data-theme');
+                localStorage.setItem('secuno-cyber-theme', 'dark');
+            } else {
+                rootElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('secuno-cyber-theme', 'light');
+            }
+        });
+    </script>
+</body>
+</html>

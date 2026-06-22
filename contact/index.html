@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | SECUNO</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><style>text{fill:%2300FF66;font-family:monospace;font-weight:900;}@media(prefers-color-scheme:light){text{fill:%23059669;}}</style><text x='50' y='52' font-size='90' text-anchor='middle' dominant-baseline='central'>&gt;</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Gamified Cyber Dark Theme */
+            --bg-main: #0B0F19; 
+            --bg-card: #111827;
+            --bg-card-hover: #1F2937;
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
+            --accent: #00FF66; 
+            --accent-glow: rgba(0, 255, 102, 0.15);
+            --border-color: #1F2937;
+            --badge-bg: rgba(255, 255, 255, 0.05);
+            --custommade: #ffffff;
+            --error-red: #EF4444;
+        }
+
+        [data-theme="light"] {
+            /* Light Theme */
+            --bg-main: #F9FAFB;
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #F3F4F6;
+            --text-main: #111827;
+            --text-muted: #4B5563;
+            --accent: #059669; 
+            --accent-glow: rgba(5, 150, 105, 0.15);
+            --border-color: #E5E7EB;
+            --badge-bg: rgba(0, 0, 0, 0.05);
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-color) var(--bg-main);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+            border-left: 1px solid var(--border-color);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 24px 24px;
+            overflow-x: hidden;
+        }
+
+        .mono { font-family: 'Fira Code', monospace; }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            padding: 1rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(var(--bg-main), 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+        }
+
+        .nav-left { display: flex; align-items: center; gap: 2.5rem; }
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--text-main); }
+        .logo::before { content: '>'; color: var(--accent); font-family: 'Fira Code', monospace; }
+        
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-link { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: color 0.2s; }
+        .nav-link:hover { color: var(--text-main); }
+        
+        .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+
+        /* Theme Toggle */
+        .theme-btn {
+            background: transparent; border: 1px solid var(--border-color); color: var(--text-muted);
+            padding: 0.5rem; border-radius: 4px; cursor: pointer; display: flex; transition: all 0.2s ease;
+        }
+        .theme-btn:hover { background: var(--bg-card); color: var(--text-main); border-color: var(--accent); }
+        .theme-btn svg { width: 18px; height: 18px; fill: currentColor; }
+        .sun-icon { display: block; } .moon-icon { display: none; }
+        [data-theme="light"] .sun-icon { display: none; } [data-theme="light"] .moon-icon { display: block; }
+
+        /* --- Contact Page Layout --- */
+        .contact-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 9rem 5% 6rem;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .contact-header h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Form Styles --- */
+        .cyber-form-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-form-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: var(--accent);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .form-control {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.9rem 1rem;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            outline: none;
+            width: 100%;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+            opacity: 0.5;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: var(--accent);
+            color: #000000;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-family: 'Fira Code', monospace;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        [data-theme="light"] .submit-btn {
+            color: #FFFFFF;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        /* Message status styling */
+        /* Message status styling - Distinct from the button */
+        #form-result {
+            display: none;
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            font-family: 'Fira Code', monospace;
+            padding: 1rem;
+            border-radius: 4px;
+            border: 1px dashed var(--text-muted); /* Distinct dashed border */
+            background: rgba(255, 255, 255, 0.03); /* Subtle background */
+            color: var(--text-muted);
+        }
+
+        /* --- Social Links Nodes --- */
+        .social-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 3rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .social-divider::before,
+        .social-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .social-divider:not(:empty)::before { margin-right: 1rem; }
+        .social-divider:not(:empty)::after { margin-left: 1rem; }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .social-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .social-card:hover {
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+            transform: translateY(-3px);
+        }
+
+        .social-icon {
+            width: 32px;
+            height: 32px;
+            fill: var(--accent);
+        }
+
+        .social-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .social-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* --- Advanced Footer --- */
+        .advanced-footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 5% 2rem;
+            font-family: 'Inter', sans-serif;
+            margin-top: 4rem;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            max-width: 300px;
+        }
+
+        .footer-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-nav h4 {
+            color: var(--text-main);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .footer-nav a:hover {
+            color: var(--accent);
+            transform: translateX(3px);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .social-grid { grid-template-columns: 1fr; }
+            .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+            .nav-links { display: none; }
+            .cyber-form-container { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-left">
+            <a href="../index.html" class="logo">SECUNO</a>
+            <div class="nav-links">
+                <a href="../courses/index.html" class="nav-link">Learn</a>
+                <a href="../joinus/index.html" class="nav-link">Join Us</a>
+                <a href="../whysecuno/index.html" class="nav-link">Why Secuno</a>
+             </div>
+        </div>
+        <div class="nav-right">
+            <button id="themeToggle" class="theme-btn" aria-label="Toggle Theme">
+                <svg class="sun-icon" viewBox="0 0 24 24"><path d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z"></path><path d="M12 3V5M12 19V21M3 12H5M19 12H21M5.63604 5.63604L7.05025 7.05025M16.9497 16.9497L18.364 18.364M5.63604 18.364L7.05025 16.9497M16.9497 7.05025L18.364 5.63604" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                <svg class="moon-icon" viewBox="0 0 24 24"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" fill="currentColor"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="contact-wrapper">
+        <div class="contact-header">
+            <h1>Contact Us</h1>
+            <p>Have a question or need help with the platform? Send our support team a message using the form below, or reach out directly through our social channels.</p>
+        </div>
+
+        <!-- Web3Forms Contact Form -->
+        <div class="cyber-form-container">
+            <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
+                
+                <!-- Web3Forms Access Key Integrated -->
+                <input type="hidden" name="access_key" value="834b424a-5fbd-4e52-8e31-29047080c90f">
+                
+                <!-- Optional: Web3Forms Settings -->
+                <input type="hidden" name="subject" value="New SECUNO Website Inquiry">
+                <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" class="form-control" required placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Your Email Address</label>
+                    <input type="email" id="email" name="email" class="form-control" required placeholder="john@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" class="form-control" required placeholder="How can we help you today?"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                    Send Message
+                </button>
+
+                <!-- This is where the success message will appear -->
+                <div id="form-result"></div>
+
+            </form>
+        </div>
+
+        <div class="social-divider">Or Connect With Us On</div>
+
+        <!-- External Contact Nodes -->
+        <div class="social-grid">
+            
+            <!-- Telegram Node -->
+            <a href="#" class="social-card" target="_blank" rel="noopener noreferrer">
+                <svg class="social-icon" viewBox="0 0 24 24">
+                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.188-2.85 5.18-4.686c.223-.195-.054-.31-.353-.111l-6.4 4.024-2.76-.86c-.6-.184-.613-.6.126-.89l10.814-4.17c.5-.198.948.118.825.845z"/>
+                </svg>
+                <div class="social-title">Telegram</div>
+                <div class="social-meta">@secuno_support</div>
+            </a>
+
+            <!-- WhatsApp Node -->
+            <a href="#" class="social-card" target="_blank" rel="noopener noreferrer">
+                <svg class="social-icon" viewBox="0 0 24 24">
+                    <path d="M11.944 0A12 12 0 000 12a12 12 0 001.602 6.002L.055 24l6.155-1.615A11.956 11.956 0 0011.944 24 12 12 0 0024 12 12 12 0 0011.944 0zm0 22a9.96 9.96 0 01-5.088-1.39l-.364-.216-3.784.993.999-3.69-.236-.376A9.957 9.957 0 012 12 10 10 0 1111.944 22zm5.5-7.5c-.302-.15-1.785-.882-2.062-.983-.277-.101-.48-.151-.682.152-.202.302-.78 1.006-.957 1.209-.176.202-.353.228-.655.077-1.493-.746-2.55-1.583-3.528-3.32-.204-.36.195-.333.786-1.52.076-.151.038-.283-.038-.435-.075-.151-.682-1.644-.934-2.25-.246-.593-.496-.513-.682-.523-.176-.01-.378-.01-.58-.01s-.53.076-.807.378c-.277.302-1.059 1.034-1.059 2.52s1.084 2.92 1.236 3.121c.151.202 2.128 3.25 5.155 4.557 2.029.877 2.822.808 3.326.683.585-.145 1.785-.73 2.037-1.435.252-.705.252-1.31.176-1.436-.075-.126-.277-.201-.58-.352z"/>
+                </svg>
+                <div class="social-title">WhatsApp</div>
+                <div class="social-meta">Chat with us</div>
+            </a>
+
+            <!-- Instagram Node -->
+            <a href="#" class="social-card" target="_blank" rel="noopener noreferrer">
+                <svg class="social-icon" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                </svg>
+                <div class="social-title">Instagram</div>
+                <div class="social-meta">@secuno.io</div>
+            </a>
+            
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="advanced-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo">SECUNO</div>
+                <p>Advanced cyber warfare training, live-fire simulations, and OSINT operations.</p>
+            </div>
+            <div></div>
+            <div class="footer-nav">
+                <h4 class="mono">Platform</h4>
+                <a href="../signin/index.html">Dashboard</a>
+                <a href="../signin/index.html">Training Rooms</a>
+                <a href="../signin/index.html">Leaderboard</a>
+                <a href="../signin/index.html">Pro Access</a>
+            </div>
+
+             <div class="footer-nav">
+                <h4 class="mono">Legal</h4>
+                <a href="../terms/index.html">Terms of Service</a>
+                <a href="../privacypolicy/index.html">Privacy Policy</a>
+                <a href="../cookie/index.html">Cookie Policy</a>
+                <a href="../contact/index.html"  style="color: var(--accent);">Contact Us</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-initiative">
+                <p>SECUNO® is a registered trademark under the <strong>Bryven Group of Companies</strong> (Acquired 2026).</p>
+            </div>
+            <div class="mono">© 2024–2026 SECUNO®. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Dark/Light Theme Switching Logic ---
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const rootElement = document.documentElement;
+        
+        if (localStorage.getItem('secuno-cyber-theme') === 'light') {
+            rootElement.setAttribute('data-theme', 'light');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (rootElement.getAttribute('data-theme') === 'light') {
+                rootElement.removeAttribute('data-theme');
+                localStorage.setItem('secuno-cyber-theme', 'dark');
+            } else {
+                rootElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('secuno-cyber-theme', 'light');
+            }
+        });
+
+        // --- Web3Forms AJAX Submission Logic ---
+        const form = document.getElementById('contactForm');
+        const result = document.getElementById('form-result');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevents the default browser redirect
+
+            const formData = new FormData(form);
+            const object = Object.fromEntries(formData);
+            const json = JSON.stringify(object);
+            
+            // Show processing state
+            result.style.display = "block";
+            result.style.color = "var(--text-muted)";
+            result.style.backgroundColor = "transparent";
+            result.innerHTML = "Sending message...";
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: json
+            })
+           // ... (inside the form.addEventListener)
+        .then(async (response) => {
+            let json = await response.json();
+            if (response.status == 200) {
+                // Success state
+                result.innerHTML = "✓ Message sent successfully!";
+                result.style.color = "var(--accent)"; // Green text
+                result.style.borderColor = "var(--accent)"; // Green border
+            } else {
+                // API Error state
+                result.innerHTML = "Error: " + json.message;
+                result.style.color = "var(--error-red)"; // Red text
+                result.style.borderColor = "var(--error-red)"; // Red border
+            }
+        })
+        .catch(error => {
+            result.innerHTML = "Something went wrong!";
+            result.style.color = "var(--error-red)";
+            result.style.borderColor = "var(--error-red)";
+        })
+        // ...
+            .then(function() {
+                // Reset form fields
+                form.reset();
+                
+                // Hide the message after 5 seconds
+                setTimeout(() => {
+                    result.style.display = "none";
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECUNO | Command Center</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><style>text{fill:%2300FF66;font-family:monospace;font-weight:900;}@media(prefers-color-scheme:light){text{fill:%23059669;}}</style><text x='50' y='52' font-size='90' text-anchor='middle' dominant-baseline='central'>&gt;</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <style>
+        :root {
+            /* Authentic Cyber Theme */
+            --bg-main: #06090E; 
+            --bg-panel: #0D121A; 
+            --text-main: #E5E7EB;
+            --text-muted: #8B949E;
+            --accent: #00FF66; 
+            --accent-glow: rgba(0, 255, 102, 0.15);
+            --border-color: #21262D;
+            --badge-bg: rgba(255, 255, 255, 0.03);
+            --social-wa: #25D366;
+            --social-tg: #0088cc;
+            --social-ig: #E1306C;
+            --error-color: #EF4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scrollbar-width: thin; scrollbar-color: var(--border-color) var(--bg-main); }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-main); border-left: 1px solid var(--border-color); }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        body {
+            background-color: var(--bg-main); color: var(--text-main);
+            font-family: 'Inter', sans-serif; min-height: 100vh;
+            display: flex; flex-direction: column;
+            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .mono { font-family: 'Fira Code', monospace; }
+
+        /* --- Navigation --- */
+        nav {
+            width: 100%; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(6, 9, 14, 0.9); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 100;
+        }
+        .nav-left { display: flex; align-items: center; gap: 2rem; }
+        .logo { font-size: 1.4rem; font-weight: 800; color: #FFF; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; letter-spacing: -0.02em;}
+        .logo::before { content: '>'; color: var(--accent); font-family: 'Fira Code', monospace; font-weight: 500;}
+        
+        .btn-contact {
+            color: var(--text-main); text-decoration: none; font-size: 0.85rem; font-weight: 600; 
+            font-family: 'Fira Code', monospace; text-transform: uppercase; letter-spacing: 0.05em;
+            padding: 0.5rem 1rem; border: 1px solid var(--border-color); border-radius: 4px; transition: all 0.2s;
+        }
+        .btn-contact:hover { border-color: var(--text-main); background: rgba(255,255,255,0.05); }
+
+        .nav-controls { display: flex; align-items: center; gap: 2rem; }
+        .operator-id { font-size: 0.85rem; color: var(--text-muted); font-family: 'Fira Code', monospace; text-transform: uppercase; letter-spacing: 0.05em;}
+        .operator-id span { color: var(--text-main); font-weight: 600; }
+        
+        .btn-logout {
+            background: transparent; border: 1px solid var(--border-color); color: var(--text-muted);
+            padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; font-size: 0.75rem;
+            transition: all 0.2s; font-family: 'Fira Code', monospace; text-transform: uppercase;
+        }
+        .btn-logout:hover { border-color: var(--error-color); color: var(--error-color); background: rgba(239, 68, 68, 0.05); }
+
+        /* --- Main Layout --- */
+        .dashboard-container {
+            flex-grow: 1; display: grid; grid-template-columns: 280px 1fr; gap: 3rem;
+            padding: 3rem 5%; max-width: 1400px; margin: 0 auto; width: 100%;
+        }
+
+        /* --- Sidebar Profile --- */
+        .profile-panel {
+            background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 12px;
+            padding: 2rem; height: fit-content;
+        }
+        .profile-header { border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem; margin-bottom: 1.5rem; }
+        .profile-avatar {
+            width: 50px; height: 50px; background: var(--badge-bg); border: 1px solid var(--border-color);
+            display: flex; align-items: center; justify-content: center; border-radius: 8px;
+            font-size: 1.2rem; font-weight: bold; color: var(--text-main); margin-bottom: 1rem;
+            font-family: 'Fira Code', monospace;
+        }
+        .handle { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.3rem; color: #FFF; letter-spacing: -0.01em;}
+        .rank { font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; font-family: 'Fira Code', monospace; }
+        
+        .stat-group { margin-bottom: 1.2rem; }
+        .stat-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-family: 'Fira Code', monospace; margin-bottom: 0.3rem; letter-spacing: 0.05em;}
+        .stat-value { font-size: 0.95rem; font-weight: 500; color: var(--text-main); }
+
+        /* --- Content Area --- */
+        .content-area { display: flex; flex-direction: column; }
+        
+        .section-header {
+            font-size: 1.1rem; color: #FFF; font-family: 'Fira Code', monospace; text-transform: uppercase;
+            letter-spacing: 0.05em; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color); margin-bottom: 2rem;
+            display: flex; align-items: center; gap: 0.8rem;
+        }
+        .section-header::before { content: ''; width: 10px; height: 10px; background: var(--accent); display: block; border-radius: 2px;}
+
+        /* --- Course Grid --- */
+        .modules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+        
+        .module-card {
+            background: var(--bg-panel); border: 1px solid var(--border-color);
+            padding: 1.5rem; display: flex; flex-direction: column; transition: all 0.2s;
+            border-radius: 12px; height: 100%;
+        }
+        .module-card:hover { border-color: #374151; transform: translateY(-4px); box-shadow: 0 15px 30px rgba(0,0,0,0.3); }
+
+        .module-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .module-tag { background: var(--badge-bg); padding: 0.2rem 0.6rem; font-size: 0.7rem; font-family: 'Fira Code', monospace; color: var(--text-main); border: 1px solid var(--border-color); border-radius: 20px; text-transform: uppercase;}
+        .module-level { font-size: 0.75rem; color: var(--text-muted); font-family: 'Inter', sans-serif; display: flex; align-items: center; gap: 0.3rem;}
+        .module-level svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
+
+        .module-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; color: #FFF; line-height: 1.3;}
+        .module-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem; flex-grow: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;}
+        
+        .module-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 1.2rem; }
+        
+        .btn-action { 
+            background: transparent; color: var(--text-main); border: 1px solid var(--border-color);
+            padding: 0.6rem 1.2rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+            border-radius: 6px;
+        }
+        .btn-action.primary { background: var(--text-main); color: var(--bg-main); border-color: var(--text-main); }
+        .btn-action.primary:hover { background: #FFF; transform: translateY(-2px); }
+
+        /* --- MODAL SYSTEM --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
+            display: none; align-items: center; justify-content: center; z-index: 1000;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        
+        .modal-card {
+            background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 12px;
+            padding: 2.5rem; width: 100%; max-width: 450px; text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8); transform: translateY(20px); transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-card { transform: translateY(0); }
+        
+        .modal-title { font-size: 1.2rem; font-weight: 700; color: #FFF; margin-bottom: 0.5rem; }
+        .modal-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 2rem; }
+        
+        .social-grid { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+        
+        .btn-social {
+            display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+            width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); background: rgba(255,255,255,0.02);
+            color: #FFF; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s; border-radius: 8px;
+        }
+        .btn-social svg { width: 20px; height: 20px; fill: currentColor; }
+        .btn-social:hover { transform: translateY(-2px); }
+        .btn-social.wa:hover { border-color: var(--social-wa); color: var(--social-wa); background: rgba(37, 211, 102, 0.05); }
+        .btn-social.tg:hover { border-color: var(--social-tg); color: var(--social-tg); background: rgba(0, 136, 204, 0.05); }
+        .btn-social.ig:hover { border-color: var(--social-ig); color: var(--social-ig); background: rgba(225, 48, 108, 0.05); }
+
+        .btn-close-modal { background: transparent; border: none; color: var(--text-muted); font-size: 0.8rem; cursor: pointer; text-decoration: underline; }
+        .btn-close-modal:hover { color: var(--text-main); }
+
+        .sys-msg { grid-column: 1 / -1; padding: 2rem; background: var(--badge-bg); border: 1px dashed var(--border-color); color: var(--text-muted); font-size: 0.85rem; font-family: 'Fira Code', monospace; border-radius: 8px;}
+
+        @media (max-width: 900px) {
+            .dashboard-container { grid-template-columns: 1fr; padding-top: 1.5rem; }
+            .profile-panel { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+            .profile-header { border-bottom: none; padding-bottom: 0; margin-bottom: 0; display: flex; align-items: center; gap: 1rem; }
+            .profile-avatar { margin-bottom: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-left">
+            <a href="index.html" class="logo">SECUNO</a>
+            <a href="contactus/index.html" class="btn-contact">Contact Us</a>
+        </div>
+        <div class="nav-controls">
+            <div class="operator-id">User: <span id="nav-handle">...</span></div>
+            <button class="btn-logout" id="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        
+        <aside class="profile-panel">
+            <div class="profile-header">
+                <div class="profile-avatar" id="avatar-initial">_</div>
+                <div>
+                    <div class="handle" id="ui-handle">Analyzing...</div>
+                    <div class="rank" id="ui-experience">Analyzing...</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 1.5rem;">
+                <div class="stat-group">
+                    <div class="stat-label">Full Name</div>
+                    <div class="stat-value" id="ui-fullname">...</div>
+                </div>
+                <div class="stat-group">
+                    <div class="stat-label">Points</div>
+                    <div class="stat-value" style="color: var(--accent); font-weight: 600;" id="ui-xp">...</div>
+                </div>
+                <div class="stat-group">
+                    <div class="stat-label">Clearance Level</div>
+                    <div class="stat-value" id="ui-education">...</div>
+                </div>
+                <div class="stat-group">
+                    <div class="stat-label">Mobile Number</div>
+                    <div class="stat-value mono" style="font-size: 0.85rem;" id="ui-phone">...</div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            <h2 class="section-header">Available Courses</h2>
+
+            <div class="modules-grid" id="grid-available">
+                <div class="sys-msg">Initializing link to mainframes...</div>
+            </div>
+        </main>
+
+    </div>
+
+    <div class="modal-overlay" id="join-modal">
+        <div class="modal-card">
+            <h3 class="modal-title">Apply Now</h3>
+            <p class="modal-desc">Select your preferred communications channel to receive instructions and join the course.</p>
+            
+            <div class="social-grid">
+                <button class="btn-social wa" id="btn-wa">
+                    <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766 0 1.252.326 2.476.945 3.547l.142.247-1.01 3.684 3.766-.988.24.137c1.034.588 2.214.898 3.424.898h.004c3.182 0 5.768-2.585 5.77-5.766-.002-3.18-2.588-5.765-5.771-5.765zm0 10.366h-.002c-1.06 0-2.1-.284-3.008-.82l-.215-.128-2.235.586.598-2.178-.14-.223a4.61 4.61 0 01-.735-2.502c.001-2.544 2.069-4.611 4.614-4.611 2.544.001 4.611 2.068 4.612 4.611-.001 2.543-2.068 4.61-4.612 4.61h.001zm2.531-3.46c-.139-.069-.822-.406-.949-.453-.127-.046-.22-.069-.313.069-.093.139-.359.453-.44.545-.081.093-.162.104-.301.035-.139-.069-.587-.216-1.118-.609-.413-.306-.692-.685-.773-.824-.081-.139-.009-.214.06-.284.063-.063.139-.162.208-.243.069-.081.093-.139.139-.231.046-.093.023-.174-.012-.243-.035-.069-.313-.755-.429-1.033-.112-.271-.227-.234-.313-.238-.081-.004-.174-.004-.266-.004s-.243.035-.371.174c-.127.139-.486.475-.486 1.159s.498 1.344.567 1.436c.069.093.978 1.493 2.368 2.086.33.141.587.225.788.288.331.104.633.089.871.054.265-.039.822-.336.938-.661.116-.325.116-.603.081-.661-.035-.058-.128-.093-.267-.162z"/></svg>
+                    Join via WhatsApp
+                </button>
+                <button class="btn-social tg" id="btn-tg">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.21-1.12-.33-1.08-.7.02-.19.27-.39.75-.59 2.95-1.29 4.92-2.14 5.9-2.55 2.81-1.18 3.39-1.38 3.78-1.38.08 0 .27.02.39.1.1.06.13.15.14.24-.01.04-.01.11-.02.2z"/></svg>
+                    Join via Telegram
+                </button>
+                <button class="btn-social ig" id="btn-ig">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    Join via Instagram
+                </button>
+            </div>
+            
+            <button class="btn-close-modal" id="btn-close">Cancel Application</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            
+            const SUPABASE_URL = 'https://vzyprxxmtqqyknquuugs.supabase.co';
+            const SUPABASE_ANON_KEY = 'sb_publishable_ErLV1aP5WcAS6KX5QsFFfw_ClBx4F37';
+            const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+            let currentUserId = null;
+            let selectedCourseId = null;
+
+            const gridAvailable = document.getElementById('grid-available');
+            const btnLogout = document.getElementById('btn-logout');
+            const modal = document.getElementById('join-modal');
+            const btnCloseModal = document.getElementById('btn-close');
+
+            async function bootSystem() {
+                try {
+                    // Check Session
+                    const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+                    if (sessionError || !session) { 
+                        window.location.replace('../signin/index.html'); 
+                        return; 
+                    }
+                    currentUserId = session.user.id;
+
+                    // Fetch Profile & Courses
+                    await loadProfile();
+                    await loadAvailableCourses();
+
+                } catch (err) {
+                    console.error("System Boot Error:", err);
+                }
+            }
+
+            async function loadProfile() {
+                try {
+                    const { data: profile } = await supabase.from('profiles').select('*').eq('id', currentUserId).maybeSingle();
+                    
+                    const handle = profile?.handle || 'Operator';
+                    document.getElementById('nav-handle').innerText = handle;
+                    document.getElementById('ui-handle').innerText = handle;
+                    document.getElementById('avatar-initial').innerText = handle.charAt(0).toUpperCase();
+                    document.getElementById('ui-fullname').innerText = profile?.full_name || 'Pending Assignment';
+                    document.getElementById('ui-experience').innerText = profile?.experience || 'UNRANKED';
+                    document.getElementById('ui-xp').innerText = (profile?.xp || 0) + " XP";
+                    document.getElementById('ui-education').innerText = profile?.education || 'N/A';
+                    document.getElementById('ui-phone').innerText = profile?.phone || 'HIDDEN';
+                } catch (e) {
+                    console.warn("Profile generation degraded gracefully.");
+                }
+            }
+
+            async function loadAvailableCourses() {
+                try {
+                    // Fetch ALL courses to display
+                    const { data: courses, error } = await supabase.from('courses').select('*');
+                    if (error) throw error;
+
+                    if (!courses || courses.length === 0) {
+                        gridAvailable.innerHTML = `<div class="sys-msg">No nodes available for deployment.</div>`;
+                        return;
+                    }
+
+                    gridAvailable.innerHTML = courses.map(course => `
+                        <div class="module-card">
+                            <div class="module-meta">
+                                <span class="module-tag">${course.tag || 'SYS_GEN'}</span>
+                                <span class="module-level">
+                                    <svg viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+                                    ${course.difficulty || course.level || 'Standard'}
+                                </span>
+                            </div>
+                            <h3 class="module-title">${course.title}</h3>
+                            <p class="module-desc">${course.description}</p>
+                            <div class="module-footer">
+                                <span style="font-family:'Fira Code', monospace; font-size:0.75rem; color:var(--text-main);">FEE: ${course.price || 'Free'}</span>
+                                <button class="btn-action primary" onclick="window.triggerJoinModal('${course.id}')">Enroll Now</button>
+                            </div>
+                        </div>
+                    `).join('');
+
+                } catch (e) {
+                    gridAvailable.innerHTML = `<div class="sys-msg" style="color:var(--error-color);">[ERR] Fetch failed. Ensure 'courses' table exists.</div>`;
+                }
+            }
+
+            // --- Event Listeners ---
+            btnLogout.addEventListener('click', async () => {
+                btnLogout.innerText = "Terminating...";
+                await supabase.auth.signOut();
+                window.location.replace('../signin/index.html');
+            });
+
+            window.triggerJoinModal = function(courseId) {
+                selectedCourseId = courseId;
+                modal.classList.add('active');
+            };
+
+            btnCloseModal.addEventListener('click', () => {
+                selectedCourseId = null;
+                modal.classList.remove('active');
+            });
+
+            // Social Buttons Configuration
+            document.getElementById('btn-wa').addEventListener('click', () => processEnroll('WhatsApp', 'https://chat.whatsapp.com/YOUR_INVITE_LINK'));
+            document.getElementById('btn-tg').addEventListener('click', () => processEnroll('Telegram', 'https://t.me/YOUR_TELEGRAM_LINK'));
+            document.getElementById('btn-ig').addEventListener('click', () => processEnroll('Instagram', 'https://instagram.com/YOUR_INSTA_HANDLE'));
+
+            async function processEnroll(platform, url) {
+                if(!selectedCourseId) return;
+                
+                try {
+                    // Record enrollment for teacher tracking
+                    const { error } = await supabase.from('enrollments').insert([{
+                        user_id: currentUserId, course_id: selectedCourseId, platform: platform
+                    }]);
+
+                    if (error && error.code !== '23505') throw error; // 23505 is just a duplicate key (already joined)
+
+                    modal.classList.remove('active');
+                    window.open(url, '_blank');
+
+                } catch (e) {
+                    alert("Failed to initialize deployment. Please try again.");
+                }
+            }
+
+            bootSystem();
+        });
+    </script>
+</body>
+</html>
